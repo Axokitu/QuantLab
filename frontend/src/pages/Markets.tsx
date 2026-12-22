@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Database, FileSpreadsheet, Upload, TrendingUp } from "lucide-react";
+import { Database, FileSpreadsheet, Upload } from "lucide-react";
 import {
   CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
-import { analyzeMarketCsv, MarketAnalysis } from "../services/api";
+import { analyzeMarketCsv } from "../services/api";
+import type { MarketAnalysis } from "../services/api";
 
 const percent = (value: number | null) =>
   value === null ? "—" : `${(value * 100).toFixed(2)}%`;
