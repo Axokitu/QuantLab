@@ -1,6 +1,9 @@
-import asyncio\n\nfrom fastapi import APIRouter, File, HTTPException, Query, UploadFile
+import asyncio
 
-from app.services.market_data import MarketDataError, analyze_price_csv\nfrom app.services.market_provider import MarketProviderError, fetch_market_history
+from fastapi import APIRouter, File, HTTPException, Query, UploadFile
+
+from app.services.market_data import MarketDataError, analyze_price_csv
+from app.services.market_provider import MarketProviderError, fetch_market_history
 
 router = APIRouter(prefix="/markets", tags=["markets"])
 MAX_UPLOAD_BYTES = 2 * 1024 * 1024
