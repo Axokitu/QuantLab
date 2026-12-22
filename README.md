@@ -37,6 +37,18 @@ npm run dev
 
 Open the URL printed by Vite (normally http://localhost:5173).
 
+## Direct market data
+
+The **Markets** workspace retrieves daily historical prices from Yahoo Finance through the
+community-maintained `yfinance` Python package. Enter a ticker symbol (for example
+`AAPL`, `AIR.PA`, `^FCHI`) and select a history period. No CSV or API key is required.
+The returned history uses auto-adjusted daily closing prices.
+
+Important provider limitations: `yfinance` is not affiliated with or endorsed by Yahoo,
+uses publicly available endpoints that may change, and its maintainers state that Yahoo
+Finance data access is intended for personal use. Check Yahoo's terms before any reuse or
+redistribution. The provider may throttle requests or be temporarily unavailable.
+
 ## Market data import
 
 Open **Markets** in the application and import a CSV containing one asset's historical closing prices.
@@ -57,7 +69,7 @@ date,close,symbol
 2025-01-06,99.80,ABC
 ```
 
-The importer accepts up to 20,000 observations and 2 MiB per file. It sorts rows by date,
+The optional CSV importer accepts up to 20,000 observations and 2 MiB per file. It sorts rows by date,
 rejects duplicate dates, and analyzes one asset per file. It calculates simple returns,
 logarithmic returns, total period return, and annualized volatility using the sample
 standard deviation of daily log returns multiplied by `sqrt(252)`. The annualization
