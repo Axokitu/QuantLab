@@ -63,3 +63,42 @@ export async function fetchMarketHistory(symbol: string, period: string): Promis
   }
   return payload as MarketAnalysis;
 }
+
+
+export type MultiAssetAnalysis = {
+  data_status: "provider";
+  provider: string;
+  period: string;
+  symbols: string[];
+  start_date: string;
+  end_date: string;
+  observations: number;
+  return_observations: number;
+  assets: {
+    symbol: string;
+    first_close: number;
+    last_close: number;
+    total_return: number;
+    annualized_volatility: number;
+    observations: number;
+  }[];
+  series: ({ date: string } & Record<string, number | string>)[];
+  correlation: { symbols: string[]; matrix: (number | null)[][] };
+  methodology: {
+    alignment: string;
+    index: string;
+    returns: string;
+    correlation: string;
+    volatility: string;
+  };
+};
+
+export async function compareMarketHistory(symbols: string[], period: string): Promise<MultiAssetAnalysis> {
+  const params = new URLSearchParams({ symbols: symbols.join(","), period });
+  const response = await fetch(`${API_BASE}/markets/compare?${params.toString()}`);
+  const payload = await response.json();
+  if (!response.ok) {
+    throw new Error(payload.detail ?? `Market comparison failed (${response.status})`);
+  }
+  return payload as MultiAssetAnalysis;
+}
