@@ -5,6 +5,7 @@ import {
 } from "recharts";
 import { analyzeMarketCsv, fetchMarketHistory } from "../services/api";
 import type { MarketAnalysis } from "../services/api";
+import MultiAssetAnalytics from "../components/MultiAssetAnalytics";
 
 const percent = (value: number | null) =>
   value === null ? "—" : `${(value * 100).toFixed(2)}%`;
@@ -110,6 +111,8 @@ export default function Markets() {
           </section>
         </>
       )}
+
+      <MultiAssetAnalytics />
 
       <details className="market-csv-fallback">
         <summary><FileSpreadsheet size={14}/> Import a CSV file instead (optional)</summary>
