@@ -94,7 +94,7 @@ def analyze_multi_asset_prices(
             "alignment": "Intersection of available daily dates across all selected assets",
             "index": "Close_t / first_close × 100",
             "returns": "P_t / P_(t-1) - 1",
-            "correlation": "Pearson correlation of aligned daily simple returns",
+            "correlation": "Pearson correlation of simple returns between consecutive common trading dates",
             "volatility": "Sample standard deviation of daily simple returns × sqrt(252)",
         },
     }
