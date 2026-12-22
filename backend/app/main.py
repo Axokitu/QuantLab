@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes.dashboard import router as dashboard_router
 from app.api.routes.health import router as health_router
+from app.api.routes.markets import router as markets_router
 
 app = FastAPI(
     title="QuantLab API",
@@ -20,6 +21,7 @@ app.add_middleware(
 
 app.include_router(health_router, prefix="/api/v1")
 app.include_router(dashboard_router, prefix="/api/v1")
+app.include_router(markets_router, prefix="/api/v1")
 
 
 @app.get("/", tags=["root"])
