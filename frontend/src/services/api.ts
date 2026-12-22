@@ -18,7 +18,7 @@ export async function getDashboardSummary(): Promise<DashboardSummary> {
 
 
 export type MarketAnalysis = {
-  data_status: "user_import";
+  data_status: "user_import" | "provider";\n  provider?: string;\n  price_basis?: string;
   symbol: string;
   observations: number;
   start_date: string;
@@ -47,6 +47,17 @@ export async function analyzeMarketCsv(file: File): Promise<MarketAnalysis> {
   const payload = await response.json();
   if (!response.ok) {
     throw new Error(payload.detail ?? `CSV analysis failed (${response.status})`);
+  }
+  return payload as MarketAnalysis;
+}
+
+
+export async function fetchMarketHistory(symbol: string, period: string): Promise<MarketAnalysis> {
+  const params = new URLSearchParams({ symbol, period });
+  const response = await fetch(`${API_BASE}/markets/history?${params.toString()}`);
+  const payload = await response.json();
+  if (!response.ok) {
+    throw new Error(payload.detail ?? `Market data request failed (${response.status})`);
   }
   return payload as MarketAnalysis;
 }
