@@ -1,9 +1,9 @@
-import { useState } from "react";
-import { Database, FileSpreadsheet, Upload } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { Database, FileSpreadsheet, Search, Upload, Globe2 } from "lucide-react";
 import {
   CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
-import { analyzeMarketCsv } from "../services/api";
+import { analyzeMarketCsv, fetchMarketHistory } from "../services/api";
 import type { MarketAnalysis } from "../services/api";
 
 const percent = (value: number | null) =>
@@ -13,9 +13,27 @@ const number = (value: number) =>
 
 export default function Markets() {
   const [analysis, setAnalysis] = useState<MarketAnalysis | null>(null);
+  const [symbol, setSymbol] = useState("AAPL");
+  const [period, setPeriod] = useState("1y");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [filename, setFilename] = useState("");
+
+  async function loadFromInternet(event: FormEvent) {
+    event.preventDefault();
+    setError("");
+    setLoading(true);
+    setFilename("");
+    try {
+      const result = await fetchMarketHistory(symbol.trim(), period);
+      setAnalysis(result);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Unable to retrieve market data.");
+      setAnalysis(null);
+    } finally {
+      setLoading(false);
+    }
+  }
 
   async function handleFile(file?: File) {
     if (!file) return;
@@ -38,38 +56,43 @@ export default function Markets() {
       <div className="market-toolbar">
         <div>
           <div className="eyebrow"><Database size={13}/> HISTORICAL MARKET DATA</div>
-          <p className="market-hint">Import one asset's daily closing prices and calculate its historical return and risk metrics.</p>
+          <p className="market-hint">Retrieve daily historical prices directly from the Internet, then calculate return and risk metrics.</p>
         </div>
-        <label className="market-upload">
-          <Upload size={15}/>{loading ? "Analyzing…" : "Import CSV"}
-          <input type="file" accept=".csv,text/csv" disabled={loading} onChange={event => handleFile(event.target.files?.[0])}/>
-        </label>
       </div>
+
+      <form className="market-search-panel" onSubmit={loadFromInternet}>
+        <div className="market-search-title"><Globe2 size={17}/><strong>Market data provider</strong><span>YAHOO FINANCE</span></div>
+        <div className="market-search-controls">
+          <label className="market-symbol-field"><span>Asset symbol</span><input value={symbol} onChange={event => setSymbol(event.target.value)} placeholder="e.g. AAPL, MSFT, AIR.PA" maxLength={24}/></label>
+          <label className="market-period-field"><span>History</span><select value={period} onChange={event => setPeriod(event.target.value)}><option value="1mo">1 month</option><option value="3mo">3 months</option><option value="6mo">6 months</option><option value="1y">1 year</option><option value="2y">2 years</option><option value="5y">5 years</option><option value="10y">10 years</option><option value="max">Maximum available</option></select></label>
+          <button className="market-upload market-search-button" type="submit" disabled={loading || !symbol.trim()}><Search size={15}/>{loading ? "Loading…" : "Get market data"}</button>
+        </div>
+        <p className="market-hint">Examples: AAPL (Apple), MSFT (Microsoft), NVDA (NVIDIA), AIR.PA (Airbus), ^FCHI (CAC 40), ^GSPC (S&P 500).</p>
+      </form>
 
       {error && <div className="market-error" role="alert">{error}</div>}
 
       {!analysis ? (
         <section className="market-empty">
-          <div className="market-empty-icon"><FileSpreadsheet size={22}/></div>
-          <h2>{loading ? "Analyzing your data…" : "Start with a historical price series"}</h2>
-          <p>Choose a CSV containing <strong>date</strong> and <strong>close</strong> columns. An optional <strong>symbol</strong> column names the asset. Dates should use YYYY-MM-DD format. One asset per file, up to 20,000 observations.</p>
-          <p className="market-hint" style={{marginTop:12}}>Example: date,close,symbol · 2025-01-02,100.00,ABC</p>
+          <div className="market-empty-icon"><Database size={22}/></div>
+          <h2>{loading ? "Retrieving market data…" : "Search for a market instrument"}</h2>
+          <p>Enter a ticker symbol and choose a historical period. QuantLab will retrieve the daily price history and calculate its metrics automatically.</p>
         </section>
       ) : (
         <>
           <div className="notice">
-            <div className="notice-icon"><FileSpreadsheet size={17}/></div>
-            <div><strong>{analysis.symbol} · Imported dataset</strong><span>{filename} · {analysis.start_date} to {analysis.end_date} · {analysis.observations} observations</span></div>
-            <span className="notice-tag">CSV IMPORT</span>
+            <div className="notice-icon">{analysis.data_status === "provider" ? <Globe2 size={17}/> : <FileSpreadsheet size={17}/>}</div>
+            <div><strong>{analysis.symbol} · {analysis.data_status === "provider" ? "Internet market data" : "Imported dataset"}</strong><span>{analysis.provider ?? filename} · {analysis.start_date} to {analysis.end_date} · {analysis.observations} observations</span></div>
+            <span className="notice-tag">{analysis.data_status === "provider" ? "EXTERNAL DATA" : "CSV IMPORT"}</span>
           </div>
           <section className="market-metrics">
-            <Stat label="Total return" value={percent(analysis.total_return)} detail="Across the imported period"/>
+            <Stat label="Total return" value={percent(analysis.total_return)} detail="Across the selected period"/>
             <Stat label="Annualized volatility" value={percent(analysis.annualized_volatility)} detail="Daily log returns · √252"/>
             <Stat label="First close" value={number(analysis.first_close)} detail={analysis.start_date}/>
             <Stat label="Latest close" value={number(analysis.last_close)} detail={analysis.end_date}/>
           </section>
           <section className="market-chart">
-            <div className="market-chart-head"><div><div className="panel-kicker">PRICE HISTORY</div><h2>{analysis.symbol} · Closing prices</h2><p>{analysis.observations} observations · sorted chronologically</p></div><div className="market-hint">Imported data</div></div>
+            <div className="market-chart-head"><div><div className="panel-kicker">PRICE HISTORY</div><h2>{analysis.symbol} · Daily closing prices</h2><p>{analysis.observations} observations · {analysis.price_basis ?? "CSV-provided closing prices"}</p></div><div className="market-hint">{analysis.provider ? "Internet source" : "Imported data"}</div></div>
             <ResponsiveContainer width="100%" height="85%">
               <LineChart data={analysis.prices} margin={{top:8,right:12,left:0,bottom:0}}>
                 <CartesianGrid stroke="#202a3b" strokeDasharray="3 5" vertical={false}/>
@@ -83,10 +106,16 @@ export default function Markets() {
           <section className="market-method">
             <strong>Methodology</strong><br/>
             Simple return: <code>{analysis.methodology.simple_return}</code> · Log return: <code>{analysis.methodology.log_return}</code>.<br/>
-            Annualized volatility is the sample standard deviation of daily logarithmic returns multiplied by √252. This assumes daily trading observations; it is a convention, not a forecast.
+            Annualized volatility is the sample standard deviation of daily logarithmic returns multiplied by √252. The external source supplies auto-adjusted prices; the adjustment method is described above. This assumes daily trading observations and is a convention, not a forecast.
           </section>
         </>
       )}
+
+      <details className="market-csv-fallback">
+        <summary><FileSpreadsheet size={14}/> Import a CSV file instead (optional)</summary>
+        <p className="market-hint">You can still use your own historical data if needed.</p>
+        <label className="market-upload market-csv-button"><Upload size={15}/>Choose CSV<input type="file" accept=".csv,text/csv" disabled={loading} onChange={event => handleFile(event.target.files?.[0])}/></label>
+      </details>
     </>
   );
 }
