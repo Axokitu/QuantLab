@@ -65,7 +65,7 @@ function App() {
 
         <div className="page-wrap">
           <div className="page-heading">
-            <div><div className="eyebrow"><Sparkles size={13}/> QUANTITATIVE RESEARCH PLATFORM</div><h1>{active === "Overview" ? "Good evening." : active}</h1><p className="subtitle">{active === "Overview" ? "Your research workspace at a glance." : `Explore your ${active.toLowerCase()} workspace. The module is being built.`}</p></div>
+            <div><div className="eyebrow"><Sparkles size={13}/> QUANTITATIVE RESEARCH PLATFORM</div><h1>{active === "Overview" ? "Good evening." : active}</h1><p className="subtitle">{active === "Overview" ? "Your research workspace at a glance." : active === "Markets" ? "Import historical prices and explore quantitative risk and return." : `Explore your ${active.toLowerCase()} workspace. The module is being built.`}</p></div>
             <button className="date-button"> <span className="live-dot"/> Sample workspace <ChevronDown size={14}/></button>
           </div>
 
