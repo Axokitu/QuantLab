@@ -11,6 +11,7 @@ import {
 } from "recharts";
 import { DashboardSummary, getDashboardSummary } from "./services/api";
 import Markets from "./pages/Markets";
+import Portfolios from "./pages/Portfolios";
 
 const chartData = [
   { date: "Jan 06", value: 100 }, { date: "Jan 07", value: 101.2 },
@@ -69,7 +70,7 @@ function App() {
             <button className="date-button"> <span className="live-dot"/> Sample workspace <ChevronDown size={14}/></button>
           </div>
 
-          {active === "Markets" ? <Markets /> : active !== "Overview" ? <section className="coming-panel"><div className="coming-icon"><FlaskConical size={23}/></div><h2>{active} is on the roadmap</h2><p>This area will become available as QuantLab modules are implemented. The first milestone is reliable market data and quantitative analytics.</p><button className="primary-button" onClick={() => setActive("Overview")}>Back to overview</button></section> : <>
+          {active === "Markets" ? <Markets /> : active === "Portfolios" ? <Portfolios /> : active !== "Overview" ? <section className="coming-panel"><div className="coming-icon"><FlaskConical size={23}/></div><h2>{active} is on the roadmap</h2><p>This area will become available as QuantLab modules are implemented. The first milestone is reliable market data and quantitative analytics.</p><button className="primary-button" onClick={() => setActive("Overview")}>Back to overview</button></section> : <>
             <div className="notice"><div className="notice-icon"><ShieldCheck size={17}/></div><div><strong>Illustrative workspace</strong><span>All figures and charts on this screen are synthetic sample data — no live market feed is connected.</span></div><span className="notice-tag">DEMO DATA</span></div>
 
             <section className="metric-grid">
