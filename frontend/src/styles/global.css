@@ -34,3 +34,20 @@
 .market-chart{height:290px;padding:15px 15px 10px;border:1px solid #222f43;background:#111a2a;border-radius:11px}.market-chart-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}.market-chart-head h2{font:650 14px Manrope;margin:5px 0}.market-chart-head p{font-size:9px;color:#8291a8;margin:0}
 .market-method{margin-top:13px;padding:13px 15px;border:1px solid #26354d;background:#111a2a;border-radius:9px;color:#8d9cb3;font-size:9px;line-height:1.7}.market-method strong{color:#cbd6e8}
 @media(max-width:900px){.market-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.market-toolbar{align-items:flex-start;flex-direction:column}}
+
+
+.market-search-panel{padding:16px 17px;border:1px solid #293953;background:#111b2d;border-radius:11px;margin:12px 0 16px}
+.market-search-title{display:flex;align-items:center;gap:9px;color:#cbd7ee;font-size:11px;margin-bottom:13px}
+.market-search-title svg{color:#9eb2ff}.market-search-title span{margin-left:auto;font-size:8px;letter-spacing:1px;color:#9eafff;border:1px solid #3b4e76;border-radius:5px;padding:5px 7px}
+.market-search-controls{display:flex;align-items:flex-end;gap:10px;margin-bottom:10px}
+.market-symbol-field,.market-period-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.market-symbol-field{flex:1}.market-period-field{width:180px}
+.market-symbol-field span,.market-period-field span{font-size:9px;color:#8998b0}
+.market-symbol-field input,.market-period-field select{height:38px;border:1px solid #2c3b53;background:#0d1626;color:#e5ebf7;border-radius:7px;padding:0 10px;font:11px 'DM Sans',sans-serif;outline:none}
+.market-symbol-field input:focus,.market-period-field select:focus{border-color:#8199ef}
+.market-search-button{height:38px;white-space:nowrap}.market-search-button:disabled{opacity:.55;cursor:wait}
+.market-csv-fallback{margin-top:18px;border-top:1px solid #202b3d;padding-top:13px;color:#9aa9c0;font-size:10px}
+.market-csv-fallback summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}
+.market-csv-fallback summary::-webkit-details-marker{display:none}
+.market-csv-fallback p{margin:10px 0}.market-csv-button{display:inline-flex}
+@media(max-width:650px){.market-search-controls{align-items:stretch;flex-direction:column}.market-period-field{width:100%}.market-search-button{justify-content:center}}
