@@ -42,7 +42,7 @@ Open the URL printed by Vite (normally http://localhost:5173).
 The **Markets** workspace retrieves daily historical prices from Yahoo Finance through the
 community-maintained `yfinance` Python package. Enter a ticker symbol (for example
 `AAPL`, `AIR.PA`, `^FCHI`) and select a history period. No CSV or API key is required.
-The returned history uses auto-adjusted daily closing prices.
+The returned history uses auto-adjusted daily closing prices. The Multi-Asset Analytics panel compares 2–8 tickers, aligns them on common trading dates, rebases each price series to 100, and calculates a Pearson correlation matrix from aligned daily simple returns. Comparisons require at least three common price dates.
 
 Important provider limitations: `yfinance` is not affiliated with or endorsed by Yahoo,
 uses publicly available endpoints that may change, and its maintainers state that Yahoo
