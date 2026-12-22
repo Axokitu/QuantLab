@@ -34,3 +34,17 @@ period return, and annualized volatility. Volatility uses the sample standard de
 of daily log returns multiplied by `sqrt(252)`. The 252-period convention assumes
 daily trading observations and is disclosed in the response. No market data is fetched
 from an external provider, and imports are currently analyzed in memory rather than saved.
+
+
+## External market-data provider
+
+The Markets API exposes `GET /api/v1/markets/history?symbol=AAPL&period=1y`. The current
+adapter retrieves daily history with `yfinance` and uses auto-adjusted close prices.
+The adapter is isolated in `app/services/market_provider.py`, separate from the
+quantitative return calculations and HTTP route, so the data provider can be replaced
+without changing the analytics layer.
+
+The provider is intended for personal research use and is not an official Yahoo Finance
+API. Its public endpoints are undocumented and may change or throttle requests. No
+intraday or real-time quote claim is made. The optional CSV endpoint remains available
+as a fallback. External market data is not persisted yet.
