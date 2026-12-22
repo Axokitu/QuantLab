@@ -66,3 +66,22 @@ The response includes:
 At least three common price observations are required. A constant return series produces
 a null correlation rather than a misleading numeric value. Correlations describe historical
 linear co-movement only; they do not imply causation or predict future relationships.
+
+
+## Portfolio optimization
+
+The `POST /api/v1/portfolios/optimize` endpoint retrieves two to eight daily price histories,
+aligns them on common dates, and passes the histories to the provider-independent
+`app.quant.portfolio` calculation module.
+
+The first implementation is a long-only, fully-invested Monte Carlo research model:
+- Annualized arithmetic mean of daily simple returns (×252).
+- Annualized sample covariance matrix of daily simple returns (×252).
+- Dirichlet sampling of fully invested non-negative weights.
+- Sampled minimum-variance and maximum-Sharpe candidates, plus an equal-weight benchmark.
+- Approximate upper-envelope frontier grouped by volatility.
+
+The model requires at least 30 common daily prices and supports 1,000–50,000 simulations.
+The extrema are the best candidates found in the random sample; they are not guaranteed
+global optima. The plotted frontier is an approximation, not an exact constrained solution.
+Results are historical estimates for educational and research use, not forecasts or orders.
