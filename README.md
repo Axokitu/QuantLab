@@ -37,6 +37,43 @@ npm run dev
 
 Open the URL printed by Vite (normally http://localhost:5173).
 
+## Market data import
+
+Open **Markets** in the application and import a CSV containing one asset's historical closing prices.
+
+Required columns:
+- `date`: ISO date, for example `2025-01-02`
+- `close`: strictly positive closing price
+
+Optional column:
+- `symbol`: asset identifier (defaults to `ASSET`)
+
+Example:
+
+```csv
+date,close,symbol
+2025-01-02,100.00,ABC
+2025-01-03,101.50,ABC
+2025-01-06,99.80,ABC
+```
+
+The importer accepts up to 20,000 observations and 2 MiB per file. It sorts rows by date,
+rejects duplicate dates, and analyzes one asset per file. It calculates simple returns,
+logarithmic returns, total period return, and annualized volatility using the sample
+standard deviation of daily log returns multiplied by `sqrt(252)`. The annualization
+assumes daily trading observations.
+
+Imports are analyzed in memory only; they are not yet saved to a database. The application
+does not fetch live market prices.
+
+### Run backend tests
+
+From the `backend` directory, with the virtual environment activated:
+
+```powershell
+pytest
+```
+
 ## Project structure
 
 ```text
