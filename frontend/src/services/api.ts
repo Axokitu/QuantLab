@@ -18,7 +18,9 @@ export async function getDashboardSummary(): Promise<DashboardSummary> {
 
 
 export type MarketAnalysis = {
-  data_status: "user_import" | "provider";\n  provider?: string;\n  price_basis?: string;
+  data_status: "user_import" | "provider";
+  provider?: string;
+  price_basis?: string;
   symbol: string;
   observations: number;
   start_date: string;
