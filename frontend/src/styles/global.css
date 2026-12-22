@@ -82,3 +82,34 @@
 .spin{animation:quantlab-spin 1s linear infinite}
 @keyframes quantlab-spin{to{transform:rotate(360deg)}}
 @media(max-width:650px){.multi-asset-chart{height:300px;padding:11px}.multi-asset-table-wrap{padding:12px;overflow-x:auto}.multi-asset-table{min-width:560px}.multi-asset-result-meta{flex-direction:column;gap:4px}}
+
+
+/* Portfolio optimization workspace */
+.portfolio-workspace{margin-top:4px}
+.portfolio-intro h2{font:700 21px Manrope,sans-serif;letter-spacing:-.5px;margin:8px 0 4px;color:#edf2fc}
+.portfolio-intro p{font-size:10px;color:#8493aa;margin:0 0 15px}
+.portfolio-form-grid{display:grid;grid-template-columns:minmax(180px,1fr) 150px 125px 145px;gap:10px;margin-bottom:12px}
+.portfolio-number-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.portfolio-number-field span{font-size:9px;color:#8998b0}
+.portfolio-number-field input{height:38px;border:1px solid #2c3b53;background:#0d1626;color:#e5ebf7;border-radius:7px;padding:0 10px;font:11px 'DM Sans',sans-serif;outline:none;width:100%}
+.portfolio-number-field input:focus{border-color:#8199ef}
+.portfolio-run-button{height:38px;margin-bottom:8px}
+.portfolio-chart-panel{padding:16px;border:1px solid #222f43;background:#111a2a;border-radius:11px;margin-bottom:14px}
+.portfolio-card-title{font:650 13px Manrope,sans-serif;color:#e9eef8;margin-bottom:5px}
+.portfolio-chart-panel>.market-hint{margin:0 0 5px}
+.portfolio-legend{display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid #202b3d;padding-top:10px;color:#8291a8;font-size:9px}
+.portfolio-legend span{display:flex;align-items:center;gap:7px}
+.legend-frontier,.legend-min{width:9px;height:9px;display:inline-block;border-radius:2px;background:#53cda0}
+.legend-min{background:#e5a65c}
+.portfolio-allocation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.portfolio-allocation{padding:15px;border:1px solid #222f43;background:#111a2a;border-radius:10px;min-width:0}
+.portfolio-allocation-metrics{display:grid;grid-template-columns:1fr;gap:5px;padding:10px 0;border-bottom:1px solid #202b3d;margin-bottom:7px}
+.portfolio-allocation-metrics span{display:flex;justify-content:space-between;color:#8291a8;font-size:9px}
+.portfolio-allocation-metrics strong{color:#dce5f6;font-weight:600;font-variant-numeric:tabular-nums}
+.portfolio-weight{margin-top:10px}
+.portfolio-weight>div:first-child{display:flex;justify-content:space-between;color:#aab7cc;font-size:9px;margin-bottom:5px}
+.portfolio-weight strong{color:#dce5f6;font-variant-numeric:tabular-nums}
+.portfolio-weight-track{height:5px;background:#26344b;border-radius:5px;overflow:hidden}
+.portfolio-weight-track i{height:100%;display:block;background:#829bff;border-radius:5px}
+@media(max-width:950px){.portfolio-form-grid{grid-template-columns:1fr 1fr}.portfolio-allocation-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.portfolio-form-grid{grid-template-columns:1fr}.portfolio-chart-panel{padding:11px}}
