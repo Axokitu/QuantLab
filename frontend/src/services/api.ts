@@ -15,3 +15,38 @@ export async function getDashboardSummary(): Promise<DashboardSummary> {
   if (!response.ok) throw new Error(`API request failed (${response.status})`);
   return response.json() as Promise<DashboardSummary>;
 }
+
+
+export type MarketAnalysis = {
+  data_status: "user_import";
+  symbol: string;
+  observations: number;
+  start_date: string;
+  end_date: string;
+  first_close: number;
+  last_close: number;
+  total_return: number;
+  annualized_volatility: number | null;
+  annualization_periods: number;
+  prices: { date: string; close: number }[];
+  returns: { date: string; simple: number; logarithmic: number }[];
+  methodology: {
+    simple_return: string;
+    log_return: string;
+    volatility: string;
+  };
+};
+
+export async function analyzeMarketCsv(file: File): Promise<MarketAnalysis> {
+  const form = new FormData();
+  form.append("file", file);
+  const response = await fetch(`${API_BASE}/markets/analyze-csv`, {
+    method: "POST",
+    body: form,
+  });
+  const payload = await response.json();
+  if (!response.ok) {
+    throw new Error(payload.detail ?? `CSV analysis failed (${response.status})`);
+  }
+  return payload as MarketAnalysis;
+}
