@@ -48,3 +48,21 @@ The provider is intended for personal research use and is not an official Yahoo 
 API. Its public endpoints are undocumented and may change or throttle requests. No
 intraday or real-time quote claim is made. The optional CSV endpoint remains available
 as a fallback. External market data is not persisted yet.
+
+
+## Multi-asset analytics
+
+The `GET /api/v1/markets/compare?symbols=AAPL,MSFT&period=1y` endpoint retrieves two to eight
+daily histories through the provider adapter. It aligns the instruments on the intersection
+of available trading dates before computing statistics, so each return pair uses the same
+date interval. The quant module `app/quant/multi_asset.py` is deterministic and independent
+of the provider and API.
+
+The response includes:
+- Indexed price series rebased to 100 on the first common date.
+- Per-asset total return and annualized volatility on the common sample.
+- A Pearson correlation matrix calculated from aligned daily simple returns.
+
+At least three common price observations are required. A constant return series produces
+a null correlation rather than a misleading numeric value. Correlations describe historical
+linear co-movement only; they do not imply causation or predict future relationships.
