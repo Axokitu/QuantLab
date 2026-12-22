@@ -102,3 +102,50 @@ export async function compareMarketHistory(symbols: string[], period: string): P
   }
   return payload as MultiAssetAnalysis;
 }
+
+
+export type PortfolioCandidate = {
+  expected_annual_return: number;
+  annualized_volatility: number;
+  sharpe_ratio: number | null;
+  weights: Record<string, number>;
+};
+
+export type PortfolioOptimization = {
+  data_status: "provider";
+  provider: string;
+  period: string;
+  symbols: string[];
+  start_date: string;
+  end_date: string;
+  observations: number;
+  return_observations: number;
+  simulations: number;
+  risk_free_rate: number;
+  annualized_expected_returns: Record<string, number>;
+  annualized_covariance: number[][];
+  minimum_variance: PortfolioCandidate;
+  maximum_sharpe: PortfolioCandidate;
+  equal_weight: PortfolioCandidate;
+  frontier: { volatility: number; expected_return: number }[];
+  scatter: { volatility: number; expected_return: number; sharpe_ratio: number | null }[];
+  methodology: Record<string, string>;
+};
+
+export async function optimizePortfolio(
+  symbols: string[],
+  period: string,
+  simulations: number,
+  riskFreeRate: number,
+): Promise<PortfolioOptimization> {
+  const response = await fetch(`${API_BASE}/portfolios/optimize`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ symbols, period, simulations, risk_free_rate: riskFreeRate }),
+  });
+  const payload = await response.json();
+  if (!response.ok) {
+    throw new Error(payload.detail ?? `Portfolio optimization failed (${response.status})`);
+  }
+  return payload as PortfolioOptimization;
+}
