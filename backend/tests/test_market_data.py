@@ -1,4 +1,5 @@
 from fastapi.testclient import TestClient
+from pytest import approx
 
 from app.main import app
 from app.quant.returns import annualized_volatility, calculate_returns
@@ -21,7 +22,7 @@ def test_market_csv_analysis_sorts_dates_and_calculates_metrics() -> None:
     assert data["symbol"] == "ABC"
     assert data["observations"] == 3
     assert data["prices"][0]["date"] == "2025-01-02"
-    assert data["total_return"] == 0.21
+    assert data["total_return"] == approx(0.21)
     assert len(data["returns"]) == 2
 
 
